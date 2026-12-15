@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "Find recently viewed pages in a Chrome toolbar popup or side panel. Browsing data stays in your Chrome profile.",
+  "description": "Search Chrome history in a toolbar popup or side panel, switch to open tabs, and restore closed ones. Recently viewed pages appear first.",
   "homepage": "https://github.com/Tiyaaa3/timeflow-history#readme",
   "repository": {
     "type": "git",

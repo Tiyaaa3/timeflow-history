@@ -13,9 +13,9 @@ Desktop Chrome 141+ · [Privacy](PRIVACY.en.md) · [MIT license](LICENSE)
 
 </div>
 
-Click the TimeFlow icon to search your browsing history, switch to an open tab, or restore a page you just closed. Pin the panel to keep your history alongside the page you're reading.
+Click the clock in the Chrome toolbar to search your history, switch to an open tab, or reopen a tab you just closed. Click the pin to keep your history alongside the page you're reading.
 
-TimeFlow sorts pages by **when you last viewed them**. Switching back to a tab moves the page to the top of today's list, even without a reload. Chrome's original visit times stay unchanged.
+**The pages you viewed most recently appear first.** Switch back to a tab and it moves to the top of today's list without a reload. This changes the order only in TimeFlow.
 
 | Recently viewed | Search | Recently closed |
 | :---: | :---: | :---: |
@@ -25,7 +25,10 @@ The screenshots use fictional pages and sessions. The extension interface is cur
 
 ## Installation
 
-**Building from source** requires Node.js 22 or later.
+Both installation methods require desktop Chrome 141 or later.
+
+- **Packaged extension** — Download `timeflow-history-<version>.zip` from [Releases](https://github.com/Tiyaaa3/timeflow-history/releases) and extract it to a permanent folder. If only source archives are available, follow the build instructions below.
+- **Source code** — Install Node.js 22 or later, then run `npm ci` and `npm run build` in the source directory. To start from a Git clone, use the following commands.
 
 ```sh
 git clone https://github.com/Tiyaaa3/timeflow-history.git
@@ -35,30 +38,31 @@ npm run build
 ```
 
 1. Open `chrome://extensions/` in Chrome and enable **Developer mode**.
-2. Click **Load unpacked** and select the generated `dist/` directory.
+2. Click **Load unpacked**. For a packaged extension, select the extracted folder containing `manifest.json`. For a source build, select `dist/`.
 3. Pin TimeFlow History in the extensions menu and click the clock icon.
 
-**For a packaged build**, look for `timeflow-history-<version>.zip` under a published [release](https://github.com/Tiyaaa3/timeflow-history/releases). If no package is available yet, build from source. Extract the package to a permanent directory and follow steps 1–3, selecting the folder containing `manifest.json`. GitHub's automatic source archives require a build.
-
-**To upgrade**, replace the extension files in the same directory and click **Reload** at `chrome://extensions/`. Reload the extension if the panel reports a background version mismatch.
+**To upgrade**, replace the extension files in the same directory and click **Reload** at `chrome://extensions/`.
 
 ## Using TimeFlow
 
+All normal windows in the same Chrome profile share browsing history. When you click a result, TimeFlow looks for an open tab in the current window only.
+
 | Goal | Action |
 | --- | --- |
-| Find a page | Type part of its title or URL. Scroll down for earlier dates. Click a date to collapse it. Clear the search to return to the list. |
-| Switch to a page | Click to reuse a matching tab in the current window, or open a new one if needed. Normal windows in one profile share history. |
-| Keep reading | Middle-click or Ctrl+click to open a history item in the background. Identified background visits wait until you view them before moving to the top. |
-| Recover a closed tab | Under 最近关闭 (Recently closed), expand a window and select one tab. Select the window title to restore the whole window. |
-| Copy a link or delete a visit | Right-click a history item to copy its URL or select 在 Chrome 历史记录中查看 (View in Chrome history). Verify the date and address in Chrome before deleting. |
+| Find a page | Type part of its title or URL. Scroll down for older entries. Click a date to collapse or expand that day. |
+| Open a page | Click a result to switch to a matching tab in this window. If there’s no match, TimeFlow opens a new tab. |
+| Open in the background | Middle-click or Ctrl+click a result. |
+| Restore a closed tab | Under 最近关闭 (Recently closed), click the arrow beside a window and choose a tab. Clicking the window title restores the entire window. |
+| Copy a link | Right-click a result and choose 复制链接 (Copy link). |
+| Delete a visit | Right-click a result and choose 在 Chrome 历史记录中查看 (View in Chrome history). Check the URL and date in Chrome before deleting. |
 
-**Keyboard shortcuts**　Ctrl+F selects the query. Use ↑ and ↓ to move focus. After typing a query, Enter opens the first history result. In Recently closed, the first Enter moves focus and the second restores the item. Esc dismisses the menu, clears the query, then closes the popup.
+**Keyboard shortcuts**　Ctrl+F selects the search text. Use ↑ and ↓ to move focus. After typing a query, press Enter to open the first history result. When searching Recently closed, press Enter once to select a result and again to restore it. Esc dismisses the menu, clears the query, then closes the popup.
 
 ## Why can the list differ from Chrome's?
 
-- **Order.** Switching tabs can change the displayed time. TimeFlow keeps up to 256 viewing or background markers per session. After a browser restart, extension reload or marker eviction, affected entries use Chrome's visit times. Unviewed background pages may then appear.
-- **Duplicates.** History shows HTTP and HTTPS pages. For each local day it keeps the latest match for a URL or for identical full titles on the same host. Different pages can share a title. Search for part of the URL to narrow the results.
-- **Deletion.** The displayed day can differ from the original visit date. TimeFlow leaves deletion to Chrome to avoid removing other visits to the same URL.
+- **Order.** TimeFlow remembers when you switch back to a tab. When it detects a page opening in the background, it waits until you view the page to move it to the top. TimeFlow keeps up to 256 temporary markers. When a marker is replaced, the browser restarts or the extension reloads, affected pages revert to Chrome’s visit times.
+- **Duplicates.** History shows HTTP and HTTPS pages. For each local day, TimeFlow shows the latest match for a URL or for pages with the same hostname and full title. To distinguish pages with the same title, search for a unique part of the URL.
+- **Dates.** If you return to a tab on a later day, TimeFlow can show a different date from Chrome’s original visit. Check the date in Chrome before deleting a visit.
 
 ## Data and development
 
