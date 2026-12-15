@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "TimeFlow History",
+  "description": "从 Chrome 工具栏或侧栏查找最近看过的网页。切回标签页即可更新排序，支持搜索历史和恢复最近关闭的标签页。",
+  "minimum_chrome_version": "141",
+  "icons": {
+    "16": "icon16.png",
+    "20": "icon20.png",
+    "24": "icon24.png",
+    "32": "icon32.png",
+    "40": "icon40.png",
+    "48": "icon48.png",
+    "64": "icon64.png",
+    "128": "icon128.png"
+  },
+  "permissions": ["sidePanel", "storage", "tabs", "history", "sessions", "favicon"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "incognito": "not_allowed",
+  "action": {
+    "default_title": "TimeFlow History",
+    "default_popup": "popup.html"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'"
+  }
+}

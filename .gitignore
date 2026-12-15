@@ -1,0 +1,31 @@
+# Local dependencies and generated files
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+
+# Extension packages and private signing keys
+*.crx
+*.pem
+*.key
+*.p12
+*.pfx
+*.bundle
+/artifacts/
+
+# Local browser profiles and browsing data
+/.browser-profile/
+/private/
+History
+History-journal
+History-wal
+History-shm
+
+# Local configuration
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

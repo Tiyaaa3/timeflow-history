@@ -1,0 +1,40 @@
+{
+  "name": "timeflow-history",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Find recently viewed pages in a Chrome toolbar popup or side panel. Browsing data stays in your Chrome profile.",
+  "homepage": "https://github.com/Tiyaaa3/timeflow-history#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tiyaaa3/timeflow-history.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Tiyaaa3/timeflow-history/issues"
+  },
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "side-panel",
+    "browsing-history",
+    "recently-closed",
+    "productivity",
+    "privacy-first",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && node scripts/build.mjs",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "package": "npm test && pwsh -NoProfile -File scripts/package.ps1"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "fake-indexeddb": "6.2.9",
+    "typescript": "5.9.3"
+  }
+}
