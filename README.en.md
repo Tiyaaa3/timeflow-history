@@ -4,7 +4,7 @@
 
 # TimeFlow History
 
-**Find the page you just viewed from the Chrome toolbar**
+**Browse Chrome history in a toolbar popup or side panel**
 
 [简体中文](README.md) · English
 
@@ -13,9 +13,9 @@ Desktop Chrome 141+ · [Privacy](PRIVACY.en.md) · [MIT license](LICENSE)
 
 </div>
 
-Look up a route, check a train schedule, then switch back to the route. The route moves to the top of today's list without a reload. TimeFlow remembers when you last viewed the page and leaves Chrome's visit times intact.
+Click the TimeFlow icon to search your browsing history, switch to an open tab, or restore a page you just closed. Pin the panel to keep your history alongside the page you're reading.
 
-Click the toolbar icon for a popup, or pin it to Chrome's side panel to keep browsing while you search. When you unpin it, TimeFlow tries to restore your search and scroll position.
+TimeFlow sorts pages by **when you last viewed them**. Switching back to a tab moves the page to the top of today's list, even without a reload. Chrome's original visit times stay unchanged.
 
 | Recently viewed | Search | Recently closed |
 | :---: | :---: | :---: |
